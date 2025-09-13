@@ -15,25 +15,12 @@ ENV MQTT_PASS=$MQTT_PASS
 
 COPY mosquitto.conf /mosquitto/config/mosquitto.conf
 
-RUN apk add openssl=3.5.2-r0 --no-cache && \
-    mkdir -p /mosquitto/certs && \
-    openssl genrsa -out /mosquitto/certs/ca.key 2048 && \
-    openssl req -x509 -new -nodes -key /mosquitto/certs/ca.key -sha256 -days 365 \
-        -subj "/C=BR/ST=SP/O=DemoCA/CN=DemoCA" \
-        -out /mosquitto/certs/ca.crt && \
-    openssl genrsa -out /mosquitto/certs/mosquitto.key 2048 && \
-    openssl req -new -key /mosquitto/certs/mosquitto.key \
-        -subj "/C=BR/ST=SP/O=DemoServer/CN=localhost" \
-        -out /mosquitto/certs/mosquitto.csr && \
-    openssl x509 -req -in /mosquitto/certs/mosquitto.csr -CA /mosquitto/certs/ca.crt \
-        -CAkey /mosquitto/certs/ca.key -CAcreateserial \
-        -out /mosquitto/certs/mosquitto.crt -days 365 -sha256 && \
-    mkdir -p /mosquitto/config && \
+RUN mkdir -p /mosquitto/config && \
     mosquitto_passwd -b -c /mosquitto/config/passwd $MQTT_USER $MQTT_PASS && \
     chown -R mosquitto:mosquitto /mosquitto && \
     chmod 0700 /mosquitto/config/passwd
 
-EXPOSE 8883
+EXPOSE 1883
 
 USER mosquitto
 

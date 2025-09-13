@@ -17,6 +17,6 @@ WORKDIR /app
 COPY requirements.txt .
 COPY main.py .
 
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --root-user-action=ignore -r requirements.txt
 
 CMD ["python", "main.py"]
