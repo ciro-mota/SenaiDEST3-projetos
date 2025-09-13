@@ -76,9 +76,9 @@ docker compose -f files/docker-compose.yml up --build -d
 
 ## Segurança
 
-- O Mosquitto utiliza a criptografada via `TLS` protegendo usuário, senha e mensagens MQTT.
 - Usuário e senha são modificados em tempo de build.
 
 ## Próximos Passos
 
-- [ ] Implementar mais tópicos e lógica de comunicação bidirecional no ESP32.
+- [ ] Implementar mais tópicos e lógica de comunicação no ESP32.
+- [ ] Comunicação bidirecional segura entre ESP32 e instância.
